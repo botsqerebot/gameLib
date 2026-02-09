@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Game</title>
+</head>
+<body>
+    <h1>Add New Game</h1>
+    <form id="gameForm">
+        <input type="text" name="name" placeholder="Game Name" required><br>
+        <input type="text" name="platform" placeholder="Platform" required><br>
+        <input type="text" name="genre" placeholder="Genre" required><br>
+        <input type="text" name="developer" placeholder="Developer" required><br>
+        <input type="date" name="release_date" required><br>
+        <label>
+            <input type="checkbox" name="multiplayer"> Multiplayer
+        </label><br>
+        <button type="submit">Add Game</button>
+    </form>
+
+    <script>
+        document.getElementById('gameForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = {
+                name: formData.get('name'),
+                platform: formData.get('platform'),
+                genre: formData.get('genre'),
+                developer: formData.get('developer'),
+                release_date: formData.get('release_date'),
+                multiplayer: formData.get('multiplayer') ? 1 : 0
+            };
+
+            const response = await fetch('/addGame', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            alert(result.message || result.err);
+        });
+    </script>
+</body>
+</html>
