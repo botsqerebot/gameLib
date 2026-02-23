@@ -41,7 +41,7 @@ app.post("/addGame", async (req, res) => {
         ]);
         res.status(201).send({
             message: 'Game added',
-            gameID: result.insertId
+            gameID: Number(result.insertId)
         });
     } catch (err) {
         res.status(500).send({ err: err.message });

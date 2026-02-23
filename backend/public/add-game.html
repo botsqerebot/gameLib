@@ -2,6 +2,25 @@
 <html>
 <head>
     <title>Add Game</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
 </head>
 <body>
     <h1>Add New Game</h1>
@@ -17,7 +36,56 @@
         <button type="submit">Add Game</button>
     </form>
 
+    <h2>Game Library</h2>
+    <table id="gameTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Platform</th>
+                <th>Genre</th>
+                <th>Developer</th>
+                <th>Release Date</th>
+                <th>Multiplayer</th>
+            </tr>
+        </thead>
+        <tbody id="gameList">
+        </tbody>
+    </table>
+
     <script>
+        async function loadGames() {
+            try {
+                const response = await fetch('/spill');
+                const games = await response.json();
+                
+                console.log('Response:', games); // Debug log
+                
+                if (!Array.isArray(games)) {
+                    console.error('Expected array but got:', games);
+                    return;
+                }
+                
+                const gameList = document.getElementById('gameList');
+                gameList.innerHTML = '';
+                
+                games.forEach(game => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${game.name}</td>
+                        <td>${game.platform}</td>
+                        <td>${game.genre}</td>
+                        <td>${game.developer}</td>
+                        <td>${game.release_date || 'N/A'}</td>
+                        <td>${game.multiplayer ? 'Yes' : 'No'}</td>
+                    `;
+                    gameList.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading games:', error);
+                alert('Failed to load games. Check console for details.');
+            }
+        }
+
         document.getElementById('gameForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const formData = new FormData(e.target);
@@ -37,7 +105,15 @@
             });
             const result = await response.json();
             alert(result.message || result.err);
+            
+            if (result.message) {
+                e.target.reset();
+                loadGames();
+            }
         });
+
+        // Load games when page loads
+        loadGames();
     </script>
 </body>
 </html>

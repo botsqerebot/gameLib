@@ -12,15 +12,15 @@ async function query(sql, params) {
   let conn;
   
   try {
-	conn = await pool.getConnection();
+	  conn = await pool.getConnection();
 
-	const res = await conn.query(sql, params);
+	  const res = await conn.query(sql, params);
 
     return res;
   } catch (err) {
-	throw err;
+	  throw err;
   } finally {
-	if (conn) conn.release();
+	  if (conn) conn.release();
   }
 }
 
