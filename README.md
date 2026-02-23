@@ -1,6 +1,3 @@
-Color test:
-$${\color{red}Color \space your \space \color{green}.md \space file \space \color{blue}in \space Github}$$
-
 # What?
 
 This is an api connected to an mariaDB database containing your own game liberary. This uses expressif to connect the javascript to the database. 
